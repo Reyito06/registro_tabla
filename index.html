@@ -1,0 +1,34 @@
+CREATE DATABASE IF NOT EXISTS registro_estudiantes;
+USE registro_estudiantes
+CREATE TABLE IF NOT EXISTS estudiantes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    apellido VARCHAR(100) NOT NULL,
+    matricula VARCHAR(30) NOT NULL UNIQUE,
+    correo VARCHAR(100),
+    carrera VARCHAR(100) NOT NULL
+);
+-- ALTER TABLE estudiantes ADD COLUMN correo VARCHAR(100);
+INSERT INTO estudiantes
+(nombre, apellido, matricula, correo, carrera)
+VALUES
+('Juan', 'Perez', '2026-001', 'juan@gmail.com', 'Informatica'),
+('Maria', 'Lopez', '2026-002', 'maria@gmail.com', 'Contabilidad'),
+('Pedro', 'Garcia', '2026-003', 'pedro@gmail.com', 'Administracion')
+ON DUPLICATE KEY UPDATE
+nombre = VALUES(nombre),
+apellido = VALUES(apellido),
+correo = VALUES(correo),
+carrera = VALUES(carrera);
+SELECT * FROM estudiantes;
+UPDATE estudiantes
+SET nombre = 'Juan',
+    apellido = 'Perez',
+    correo = 'juanactualizado@gmail.com',
+    carrera = 'Informatica'
+WHERE matricula = '2026-001';
+SELECT * FROM estudiantes
+WHERE matricula = '2026-001';
+DELETE FROM estudiantes
+WHERE matricula = '2026-003';
+SELECT * FROM estudiantes;
